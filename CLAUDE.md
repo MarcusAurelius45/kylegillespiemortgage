@@ -70,7 +70,7 @@ PRIORITY ORDER (overrides the numbering below; set October 2026 from Bing AI cit
 14. Buying a 2-flat in Logan Square or Avondale: house-hacking financing explained
 15. ~~Condo financing in River North and Streeterville: high-rise buildings and warrantability~~ (done, published October 2026 as guides/river-north-streeterville-condo-financing-warrantability)
 16. Self-employed buyers in Wicker Park and West Town: bank-statement loans, step by step
-17. Refinancing a Chicago condo: the building review that surprises owners
+17. ~~Refinancing a Chicago condo: the building review that surprises owners~~ (done, published December 2026 as guides/chicago-condo-refinance-building-review)
 18. First-time buyer in Andersonville and Edgewater: what to budget beyond the down payment
 19. ~~Chicago condo associations and the January 4, 2027 reserve change~~ (done, published October 2026 as guides/chicago-condo-reserve-rule-january-2027)
 
