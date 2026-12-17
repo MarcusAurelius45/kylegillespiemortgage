@@ -83,8 +83,10 @@ jobs:
             compliance rules", "Voice and structure for articles", and the
             "When adding an article" checklist. Hard rules: never use the word "can";
             no em dashes; 850 to 1,000 words of article text; an annotated References section (rule 3 in CLAUDE.md);
-            the approved legal block copied verbatim from CLAUDE.md as the last
-            content on the page; always "NMLS #" with the number, never spelled out. Use the file named under
+            the approved legal block copied character for character from CLAUDE.md as the last
+            content on the page, with nothing added to it and no other legal text anywhere in the article
+            (compliance instruction: use only that legal); in article text always "NMLS #" with the number,
+            never spelled out. Use the file named under
             "STRUCTURAL TEMPLATE" in CLAUDE.md as the exact structural template
             (head metadata, header, byline, date line, body, Frequently Asked
             Questions, contact block, References, legal block, footer; no CTA
@@ -126,9 +128,8 @@ jobs:
             echo "References listed: $refs"
             if [ "$refs" -lt 3 ]; then echo "::error::$f lists $refs references; compliance needs at least 3."; fail=1; fi
             if grep -q 'Nationwide Multistate Licensing System' "$f"; then echo "::error::$f spells out the NMLS name; compliance wants NMLS # only."; fail=1; fi
-            for must in "Information provided is for educational purposes only" "OriginPoint does not provide tax advice" "Applicants are subject to credit and underwriting approval" "assume no liability for any loss or damages arising from the use of or reliance on this publication" "OriginPoint, LLC. NMLS #: 1598647" "Equal Housing Lender. Conditions may apply."; do
-              grep -qF "$must" "$f" || { echo "::error::$f is missing approved legal block text: $must"; fail=1; }
-            done
+            legal=$(python3 -c "import re,sys,html; n=lambda t: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',t))).strip(); s=open(sys.argv[1]).read(); md=open('CLAUDE.md').read(); want=[n(p) for p in md.split('## Approved legal block',1)[1].split('\n',1)[1].split('\n\n') if p.strip()]; m=re.search(r'<main>(.*?)</main>',s,re.S); got=[n(p) for p in re.findall(r'<p\b[^>]*>(.*?)</p>',m.group(1) if m else s,re.S)]; print('ok' if len(want)>=5 and got[-len(want):]==want else 'bad')" "$f" || true)
+            if [ "$legal" != "ok" ]; then echo "::error::$f does not end with an exact copy of the approved legal block in CLAUDE.md. Compliance allows only that legal, word for word, with nothing added after it."; fail=1; fi
             hits=$(echo "$body" | grep -noiE "\bcan\b|\bcan't\b|\bcannot\b" || true)
             if [ -n "$hits" ]; then echo "$hits"; echo "::error::$f uses the word 'can' (banned by compliance)."; fail=1; fi
             if echo "$body" | grep -q '—'; then echo "::error::$f contains an em dash."; fail=1; fi
